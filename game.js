@@ -51,9 +51,12 @@ function castForScene(){
  if(currentSceneKey==="London street, daytime")return ["Anya","Minions","Mabel"];
  if(currentSceneKey==="Hogwarts corridor")return ["Anya","Minions","Hagrid"];
  if(currentSceneKey==="Hogwarts Great Hall"){
+  // eventIndex is the next story event to play. Keep the cast aligned to
+  // the actual finale beats, rather than the old, now-stale index ranges.
   if(eventIndex<35)return ["Hagrid","Sakura"];
-  if(eventIndex<182)return ["Hagrid","Anya","Minions"];
-  if(eventIndex<229)return ["Hagrid","Anya","Minions","Doctor Strange"];
+  if(eventIndex<170)return ["Hagrid","Anya","Minions"];
+  if(eventIndex<208)return ["Hagrid","Anya","Minions","Doctor Strange"];
+  if(eventIndex<213)return ["Hagrid","Anya","Minions"];
   return ["Hagrid","Anya","Minions","Sakura"];
  }
  return ["Hagrid"];
