@@ -315,16 +315,12 @@
     "text": "Go on, give it a try!"
   },
   {
-    "type": "quiz",
-    "challenge": 0
-  },
-  {
     "type": "narration",
     "text": "The three cards began glowing in unison.\n\nIt was time to discover which songs they contained."
   },
   {
-    "type": "narration",
-    "text": "After the challenge:"
+    "type": "quiz",
+    "challenge": 0
   },
   {
     "type": "narration",
@@ -534,35 +530,12 @@
     "text": "Let's see if we can get them back into the book."
   },
   {
-    "type": "quiz",
-    "challenge": 1
-  },
-  {
     "type": "narration",
     "text": "The five cards floated in front of Richa.\n\nTheir melodies began playing one after another."
   },
   {
-    "type": "narration",
-    "text": "The cards continued glowing, but refused to return to the book."
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Anya",
-    "text": "Eh? It didn't work?"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Gong Yoo",
-    "text": "Perhaps they need a little more convincing."
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Kevin",
-    "text": "Again!"
-  },
-  {
-    "type": "narration",
-    "text": "There was only one option.\n\nTry again."
+    "type": "quiz",
+    "challenge": 1
   },
   {
     "type": "narration",
@@ -735,10 +708,6 @@
     "text": "The cards began glowing.\n\nTheir melodies filled the air."
   },
   {
-    "type": "quiz",
-    "challenge": 2
-  },
-  {
     "type": "dialogue",
     "speaker": "Mabel",
     "text": "So, you have to identify these songs?"
@@ -754,23 +723,8 @@
     "text": "Well, I'm rooting for you!"
   },
   {
-    "type": "dialogue",
-    "speaker": "Mabel",
-    "text": "Hmm. The cards aren't cooperating yet."
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Anya",
-    "text": "Don't worry! Richa can do it!"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Bob",
-    "text": "Bello!"
-  },
-  {
-    "type": "narration",
-    "text": "The group prepared to try again."
+    "type": "quiz",
+    "challenge": 2
   },
   {
     "type": "narration",
@@ -958,10 +912,6 @@
     "text": "Very well. Let's finish this."
   },
   {
-    "type": "quiz",
-    "challenge": 3
-  },
-  {
     "type": "dialogue",
     "speaker": "Doctor Strange",
     "text": "Twelve songs. One final challenge."
@@ -987,23 +937,8 @@
     "text": "Bello!"
   },
   {
-    "type": "dialogue",
-    "speaker": "Doctor Strange",
-    "text": "The cards have not accepted the collection yet."
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Hagrid",
-    "text": "Don't give up now! Yeh've come too far!"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Anya",
-    "text": "One more try!"
-  },
-  {
-    "type": "narration",
-    "text": "The final challenge remained unfinished.\n\nRicha would have to try again."
+    "type": "quiz",
+    "challenge": 3
   },
   {
     "type": "narration",

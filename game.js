@@ -179,6 +179,8 @@ function finishAttempt(){
   panel.remove();$("question-card").classList.remove("hidden");
   $("quiz-screen").classList.remove("challenge-active");
   show("game-screen");$("card-progress").textContent=`${correctIds.size} / 25 CARDS`;
+  // Continue Story is a user gesture, allowing the browser to resume scene music.
+  setBgm(bgmMap[currentSceneKey]);
   nextStoryEvent();
  };
 }
