@@ -1,0 +1,477 @@
+[
+  {
+    "id": 1,
+    "title": "The Beatles",
+    "artist": "Birthday",
+    "file": "Song1.m4a",
+    "start": "0:22",
+    "end": "0:42",
+    "group": "Hagrid Cards:",
+    "songDistractors": [
+      "Hey Jude",
+      "Good Day Sunshine",
+      "Twist and Shout"
+    ],
+    "artistDistractors": [
+      "Queen",
+      "The Rolling Stones",
+      "The Kinks"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Justin Timberlake",
+    "artist": "Take back the night",
+    "file": "Song2.m4a",
+    "start": "0:22",
+    "end": "0:42",
+    "group": "Hagrid Cards:",
+    "songDistractors": [
+      "Can’t Stop the Feeling!",
+      "Rock Your Body",
+      "Treasure"
+    ],
+    "artistDistractors": [
+      "Bruno Mars",
+      "Usher",
+      "Jason Derulo"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Calvin Harris feat. Pharrell Williams, Katy Perry & Big Sean",
+    "artist": "Feels",
+    "file": "Song3.m4a",
+    "start": "0:22",
+    "end": "0:42",
+    "group": "Hagrid Cards:",
+    "songDistractors": [
+      "This Is What You Came For",
+      "One Kiss",
+      "Summer"
+    ],
+    "artistDistractors": [
+      "David Guetta",
+      "Avicii",
+      "Zedd"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "PLAYING WITH FIRE",
+    "artist": "BLACKPINK",
+    "file": "Song4.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Gong Yoo Cards:",
+    "songDistractors": [
+      "DDU-DU DDU-DU",
+      "Kill This Love",
+      "As If It’s Your Last"
+    ],
+    "artistDistractors": [
+      "2NE1",
+      "aespa",
+      "ITZY"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Iindesuka?",
+    "artist": "RADWIMPS",
+    "file": "Song5.m4a",
+    "start": "0:40",
+    "end": "1:00",
+    "group": "Gong Yoo Cards:",
+    "songDistractors": [
+      "Zenzenzense",
+      "Sparkle",
+      "Nandemonaiya"
+    ],
+    "artistDistractors": [
+      "Kenshi Yonezu",
+      "King Gnu",
+      "Official HIGE DANDism"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Ko Ko Bop",
+    "artist": "EXO /",
+    "file": "Song6.m4a",
+    "start": "0:30",
+    "end": "0:50",
+    "group": "Gong Yoo Cards:",
+    "songDistractors": [
+      "Love Shot",
+      "Monster",
+      "Tempo"
+    ],
+    "artistDistractors": [
+      "BTS",
+      "SHINee",
+      "NCT 127"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Ice Cream",
+    "artist": "BLACKPINK & Selena Gomez",
+    "file": "Song7.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Gong Yoo Cards:",
+    "songDistractors": [
+      "Sour Candy",
+      "Kiss and Make Up",
+      "Boy With Luv"
+    ],
+    "artistDistractors": [
+      "Lady Gaga & BLACKPINK",
+      "BLACKPINK & Dua Lipa",
+      "BTS & Halsey"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Flight to Paris",
+    "artist": "KAI",
+    "file": "Song8.m4a",
+    "start": "0:35",
+    "end": "0:55",
+    "group": "Gong Yoo Cards:",
+    "songDistractors": [
+      "Rover",
+      "Mmmh",
+      "Nothing on Me"
+    ],
+    "artistDistractors": [
+      "BAEKHYUN",
+      "TAEMIN",
+      "TAEYANG"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Come & Get It",
+    "artist": "Selena Gomez",
+    "file": "Song9.m4a",
+    "start": "0:40",
+    "end": "1:00",
+    "group": "Mabel Cards:",
+    "songDistractors": [
+      "Good for You",
+      "Same Old Love",
+      "Hands to Myself"
+    ],
+    "artistDistractors": [
+      "Demi Lovato",
+      "Ariana Grande",
+      "Miley Cyrus"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Love Me Not",
+    "artist": "Ravyn Lenae",
+    "file": "Song10.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Mabel Cards:",
+    "songDistractors": [
+      "Sticky",
+      "Skin Tight",
+      "Say It"
+    ],
+    "artistDistractors": [
+      "SZA",
+      "Kali Uchis",
+      "Jorja Smith"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Azizam",
+    "artist": "Ed Sheeran",
+    "file": "Song11.m4a",
+    "start": "0:25",
+    "end": "0:45",
+    "group": "Mabel Cards:",
+    "songDistractors": [
+      "Shivers",
+      "Bad Habits",
+      "Overpass Graffiti"
+    ],
+    "artistDistractors": [
+      "Shawn Mendes",
+      "Charlie Puth",
+      "Harry Styles"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "A Place with No Name",
+    "artist": "Michael Jackson",
+    "file": "Song12.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Mabel Cards:",
+    "songDistractors": [
+      "Earth Song",
+      "Stranger in Moscow",
+      "Remember the Time"
+    ],
+    "artistDistractors": [
+      "Prince",
+      "Stevie Wonder",
+      "Lionel Richie"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "I Ain't Worried",
+    "artist": "OneRepublic",
+    "file": "Song13.m4a",
+    "start": "0:05",
+    "end": "0:25",
+    "group": "Mabel Cards:",
+    "songDistractors": [
+      "Counting Stars",
+      "Good Life",
+      "Run"
+    ],
+    "artistDistractors": [
+      "Imagine Dragons",
+      "Maroon 5",
+      "The Script"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Sheher Mein",
+    "artist": "Mohit Chauhan & Karthik",
+    "file": "Song14.m4a",
+    "start": "0:50",
+    "end": "1:10",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Tum Se Hi",
+      "Iktara",
+      "Khaabon Ke Parinday"
+    ],
+    "artistDistractors": [
+      "Arijit Singh",
+      "Vishal-Shekhar",
+      "Shankar-Ehsaan-Loy"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Laung Gawacha",
+    "artist": "Nucleya feat. Avneet Khurmi",
+    "file": "Song15.m4a",
+    "start": "2:35",
+    "end": "2:55",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Bass Rani",
+      "Aaja",
+      "Mumbai Dance"
+    ],
+    "artistDistractors": [
+      "Ritviz",
+      "DIVINE",
+      "Seedhe Maut"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "LosT",
+    "artist": "BRING ME THE HORIZON",
+    "file": "Song16.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Throne",
+      "Can You Feel My Heart",
+      "Drown"
+    ],
+    "artistDistractors": [
+      "Linkin Park",
+      "Bad Omens",
+      "Asking Alexandria"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Softly",
+    "artist": "Karan Aujla & Ikky",
+    "file": "Song17.m4a",
+    "start": "0:05",
+    "end": "0:25",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Winning Speech",
+      "On Top",
+      "Admiring You"
+    ],
+    "artistDistractors": [
+      "AP Dhillon",
+      "Shubh",
+      "Diljit Dosanjh"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "..FEISTY",
+    "artist": "Fred again.. & BIA",
+    "file": "Song18.m4a",
+    "start": "0:25",
+    "end": "0:45",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Jungle",
+      "Rumble",
+      "Delilah (pull me out of this)"
+    ],
+    "artistDistractors": [
+      "Skrillex",
+      "Chase & Status",
+      "Disclosure"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Rafta Rafta",
+    "artist": "Himesh Reshammiya & RDB",
+    "file": "Song19.m4a",
+    "start": "2:26",
+    "end": "2:46",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Hookah Bar",
+      "Jhalak Dikhla Ja",
+      "Aap Ka Suroor"
+    ],
+    "artistDistractors": [
+      "Pritam",
+      "Vishal-Shekhar",
+      "Sajid-Wajid"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "AIZO",
+    "artist": "King Gnu",
+    "file": "Song20.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "SPECIALZ",
+      "Hakujitsu",
+      "Teenager Forever"
+    ],
+    "artistDistractors": [
+      "Kenshi Yonezu",
+      "Vaundy",
+      "Mrs. GREEN APPLE"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Beyond the Clouds, Only Me Downwind",
+    "artist": "Yorushika",
+    "file": "Song21.m4a",
+    "start": "0:25",
+    "end": "0:45",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Itte.",
+      "That’s Why I Gave Up on Music",
+      "Thoughtcrime"
+    ],
+    "artistDistractors": [
+      "YOASOBI",
+      "ZUTOMAYO",
+      "Ado"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Bad",
+    "artist": "David Guetta & Showtek",
+    "file": "Song22.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Booyah",
+      "Tremor",
+      "Animals"
+    ],
+    "artistDistractors": [
+      "Dimitri Vegas & Like Mike",
+      "W&W",
+      "Martin Garrix"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "She Don't Dance",
+    "artist": "Everyone You Know",
+    "file": "Song23.m4a",
+    "start": "1:05",
+    "end": "1:25",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Ladbroke Grove",
+      "Location",
+      "Sundress"
+    ],
+    "artistDistractors": [
+      "The Streets",
+      "Jamie T",
+      "Rudimental"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Flicker",
+    "artist": "Porter Robinson",
+    "file": "Song24.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Language",
+      "Shelter",
+      "Look at the Sky"
+    ],
+    "artistDistractors": [
+      "Madeon",
+      "ODESZA",
+      "ILLENIUM"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Catch You Catch Me",
+    "artist": "GUMI",
+    "file": "Song25.m4a",
+    "start": "0:20",
+    "end": "0:40",
+    "group": "Doctor Strange Cards:",
+    "songDistractors": [
+      "Platinum",
+      "Groovy!",
+      "Clear"
+    ],
+    "artistDistractors": [
+      "Hatsune Miku",
+      "Kagamine Rin",
+      "Megurine Luka"
+    ]
+  }
+]

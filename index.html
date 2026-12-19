@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241b3b"><title>Cardcaptor Richa — A Birthday Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<main id="app">
+<section id="title-screen" class="screen title-screen">
+  <div class="title-orbit orbit-one"></div><div class="title-orbit orbit-two"></div>
+  <div class="title-content">
+    <div class="eyebrow">A MAGICAL BIRTHDAY VISUAL NOVEL</div>
+    <div class="book-mark">✧</div>
+    <h1>Cardcaptor<br><span>Richa</span></h1>
+    <p class="subtitle">25 songs. 4 challenges. One unforgettable birthday.</p>
+    <div class="title-rule"><span>✦</span></div>
+    <button id="play-button" class="primary-button">PLAY GAME <span>➜</span></button>
+    <p class="small-note">Best experienced with sound on</p>
+  </div>
+  <div class="title-footer">A LITTLE MAGIC, A LOT OF MUSIC <span>✧</span></div>
+</section>
+<section id="game-screen" class="screen game-screen hidden">
+  <header class="topbar"><div class="brand">✧ CARDCAPTOR RICHA</div><div class="progress-wrap"><span id="chapter-label">THE INVITATION</span><span id="card-progress">0 / 25 CARDS</span></div><button id="sound-toggle" class="icon-button" title="Toggle music">♫</button></header>
+  <div id="scene" class="scene"><div id="scene-bg" class="scene-bg"></div><div class="scene-vignette"></div><div id="scene-art" class="scene-art"></div>
+    <div class="dialogue-panel"><div id="speaker" class="speaker"></div><div id="dialogue-text" class="dialogue-text"></div><div class="dialogue-hint">CLICK OR PRESS ENTER TO CONTINUE <span>▾</span></div></div>
+    <button id="advance-button" class="advance-button" aria-label="Continue">➜</button>
+  </div>
+</section>
+<section id="quiz-screen" class="screen quiz-screen hidden">
+  <header class="topbar"><div class="brand">✧ SONETTO CARD CHALLENGE</div><div class="progress-wrap"><span id="quiz-chapter">HOGWARTS</span><span id="question-counter">1 / 3</span></div></header>
+  <div class="quiz-wrap"><div class="quiz-heading"><div class="eyebrow">IDENTIFY THE MAGIC IN THE MUSIC</div><h2 id="quiz-title">Hagrid's cards</h2><p id="quiz-instruction">Listen carefully. Is it the song title or the artist?</p></div>
+    <div class="question-card"><div class="card-topline"><span id="question-type">NAME THE SONG</span><span id="score-mini">0 CORRECT</span></div><div class="record-wrap"><div class="record"><div class="record-center">♫</div></div><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div id="audio-status" class="audio-status">A song is waiting to be discovered…</div><button id="replay-audio" class="secondary-button">↻ REPLAY CLIP</button>
+      <div id="options" class="options"></div><div id="feedback" class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="skill-row"><div class="skill-label">ASK YOUR HELPERS</div><button class="skill-button" data-skill="anya"><b>ANYA</b><span>Mind Reader</span><small id="anya-uses">3 uses</small></button><button class="skill-button" data-skill="kevin"><b>KEVIN</b><span>Big Brain Mode</span><small id="kevin-uses">3 uses</small></button><button class="skill-button" data-skill="bob"><b>BOB</b><span>Lucky Guess</span><small id="bob-uses">3 uses</small></button></div>
+    <div id="quiz-footer" class="quiz-footer">Correct answers are remembered if you need to retry.</div>
+  </div>
+</section>
+<section id="ending-screen" class="screen ending-screen hidden">
+  <div class="ending-content"><div class="eyebrow">THE ADVENTURE IS COMPLETE</div><div class="ending-sparkle">✧</div><h2>THE SONETTO<br><span>COLLECTION</span></h2><p class="ending-lead">Congratulations, Richa! You've completed your musical adventure!</p>
+    <div class="score-card"><div class="score-number" id="final-score">0 <small>/ 25</small></div><div class="score-caption">CORRECT SONGS IDENTIFIED</div><div class="completion-track"><div id="completion-fill"></div></div><div id="completion-percent" class="completion-percent">0% COLLECTION COMPLETION</div>
+      <div class="score-breakdown"><div><b id="score-hogwarts">0 / 3</b><span>HOGWARTS</span></div><div><b id="score-seoul">0 / 5</b><span>SEOUL</span></div><div><b id="score-london">0 / 5</b><span>LONDON</span></div><div><b id="score-final">0 / 12</b><span>FINAL CHALLENGE</span></div></div>
+      <div class="rank-line">YOUR RANK <strong id="final-rank">C</strong></div>
+    </div>
+    <p class="ending-message">Your Sonetto Card collection is ready. May your next adventure be just as magical!</p>
+    <a id="playlist-link" class="primary-button playlist-button" href="#" target="_blank" rel="noopener">OPEN YOUR PLAYLIST ↗</a>
+    <button id="restart-button" class="text-button">PLAY AGAIN</button>
+  </div>
+</section>
+</main>
+<audio id="bgm" loop></audio><audio id="song-audio"></audio>
+<script src="game.js"></script>
+</body></html>
