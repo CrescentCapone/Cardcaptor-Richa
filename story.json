@@ -1,32 +1,7 @@
 [
   {
-    "type": "dialogue",
-    "speaker": "Genre",
-    "text": "Comedy / Fantasy / Crossover / Music Quiz"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Protagonist",
-    "text": "Richa"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Estimated playtime",
-    "text": "10–15 minutes, excluding retries"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Total music challenges",
-    "text": "4"
-  },
-  {
-    "type": "dialogue",
-    "speaker": "Total Sonetto Cards",
-    "text": "25"
-  },
-  {
     "type": "background",
-    "value": "Richa's home, evening."
+    "value": "Richa's home, evening"
   },
   {
     "type": "narration",
@@ -92,7 +67,7 @@
   },
   {
     "type": "background",
-    "value": "Hogwarts Great Hall."
+    "value": "Hogwarts Great Hall"
   },
   {
     "type": "narration",
@@ -161,7 +136,7 @@
   },
   {
     "type": "background",
-    "value": "Hogwarts Great Hall."
+    "value": "Hogwarts Great Hall"
   },
   {
     "type": "narration",
@@ -276,7 +251,7 @@
   },
   {
     "type": "background",
-    "value": "Hogwarts corridor."
+    "value": "Hogwarts corridor"
   },
   {
     "type": "narration",
@@ -438,7 +413,7 @@
   },
   {
     "type": "background",
-    "value": "Seoul cityscape, evening."
+    "value": "Seoul cityscape, evening"
   },
   {
     "type": "narration",
@@ -629,7 +604,7 @@
   },
   {
     "type": "background",
-    "value": "London street, daytime."
+    "value": "London street, daytime"
   },
   {
     "type": "narration",
@@ -846,7 +821,7 @@
   },
   {
     "type": "background",
-    "value": "Hogwarts Great Hall."
+    "value": "Hogwarts Great Hall"
   },
   {
     "type": "narration",
@@ -1070,7 +1045,7 @@
   },
   {
     "type": "background",
-    "value": "Hogwarts Great Hall."
+    "value": "Hogwarts Great Hall"
   },
   {
     "type": "narration",
@@ -1193,6 +1168,6 @@
   },
   {
     "type": "background",
-    "value": "Magical book with recovered Sonetto Cards."
+    "value": "Magical book with recovered Sonetto Cards"
   }
 ]

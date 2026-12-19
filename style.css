@@ -11,3 +11,42 @@
 .quiz-cast-character img{height:100px;max-width:110px;object-fit:contain;filter:drop-shadow(0 6px 10px #08051099)}
 .clip-timer{display:inline-block;margin:8px 0 0;padding:6px 14px;border:1px solid #f1d5a877;border-radius:20px;color:#f5d99a;font-size:.68rem;letter-spacing:.1em;font-weight:900}
 @media(max-width:650px){.quiz-cast{min-height:95px;gap:7px}.quiz-cast-character img{height:72px;max-width:68px}.quiz-cast-character{font-size:.52rem}.letter-overlay{inset:4% 0 27%}.hogwarts-letter{padding:25px 24px 38px}.scene-art{left:0;width:40vw;height:35vh}}
+
+/* Scene staging and transition polish */
+.scene{isolation:isolate;overflow:hidden;background:#21172e}
+.scene-bg{z-index:0;background-size:cover;background-position:center 42%;filter:saturate(.92);transform:scale(1.015)}
+.scene-vignette{z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(10,7,17,.94),rgba(10,7,17,.08) 58%,rgba(10,7,17,.16)),linear-gradient(90deg,rgba(10,7,17,.18),transparent 25%,transparent 75%,rgba(10,7,17,.18))}
+.scene-cast{position:absolute;z-index:2;left:2.5%;right:2.5%;bottom:15%;height:min(62vh,590px);display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,34px);pointer-events:none}
+.scene-character{height:100%;flex:1 1 0;max-width:300px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:.72;transform:translateY(10px) scale(.94);transform-origin:bottom center;transition:transform .35s ease,opacity .35s ease,filter .35s ease;filter:brightness(.72) saturate(.8)}
+.scene-character img{height:calc(100% - 24px);width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 18px #080510aa)}
+.scene-character span{font-size:.72rem;letter-spacing:.12em;font-weight:900;text-transform:uppercase;color:#f8e8c4;text-shadow:0 2px 8px #000;margin-top:4px}
+.scene-character.speaking{opacity:1;transform:translateY(0) scale(1.07);filter:brightness(1.08) saturate(1.12);z-index:2}
+.scene-character.speaking img{filter:drop-shadow(0 0 16px #f5d99a88) drop-shadow(0 10px 18px #080510aa)}
+.dialogue-panel{z-index:5;margin-bottom:26px;min-height:145px;padding-top:25px}
+.dialogue-text{min-height:62px}
+.letter-overlay{z-index:6}
+.hogwarts-letter{font-family:'Cormorant Garamond',Georgia,serif}
+.quiz-screen{position:relative;isolation:isolate;background:#21172e;overflow:auto}
+.quiz-scene-bg{position:fixed;inset:64px 0 0;background-position:center;background-size:cover;z-index:-1;filter:brightness(.52) saturate(.85);transform:scale(1.02)}
+.quiz-screen:after{content:"";position:fixed;inset:64px 0 0;background:linear-gradient(0deg,rgba(14,9,22,.88),rgba(14,9,22,.45));z-index:-1;pointer-events:none}
+.quiz-wrap{position:relative;z-index:1}
+.quiz-cast{align-items:flex-end;min-height:175px;margin-bottom:10px}
+.quiz-cast-character{width:clamp(82px,12vw,150px);display:flex;flex-direction:column;align-items:center}
+.quiz-cast-character img{height:clamp(115px,22vh,210px);width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 14px #090510aa)}
+.quiz-cast-character span{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:#ffe8c4;text-shadow:0 2px 6px #000}
+.question-card{backdrop-filter:blur(14px);background:rgba(27,19,42,.9)}
+.transition-fx{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;overflow:hidden}
+.transition-fx.active{opacity:1}
+.transition-fx.apparate{background:radial-gradient(circle at 50% 55%,#fff8d9 0,rgba(255,232,174,.88) 5%,rgba(205,172,255,.65) 18%,rgba(30,17,50,.92) 75%);animation:apparateFlash 1.2s ease-in-out forwards}
+.transition-fx.sling{background:radial-gradient(ellipse at 50% 50%,transparent 0 12%,rgba(255,190,88,.8) 13%,rgba(255,190,88,.15) 18%,transparent 22%),conic-gradient(from 0deg at 50% 50%,transparent,#f7bf65aa,transparent,#f7bf65aa,transparent);animation:slingPortal 1.25s ease-in-out forwards}
+.transition-fx.soft{background:radial-gradient(ellipse at center,rgba(246,190,220,.22),rgba(20,12,30,.55));animation:softFade .65s ease-out forwards}
+@keyframes apparateFlash{0%{opacity:0;transform:scale(.35)}25%{opacity:1}65%{opacity:.9;transform:scale(1.5)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes slingPortal{0%{opacity:0;transform:scale(.2) rotate(0)}25%{opacity:1}75%{opacity:.9;transform:scale(1.8) rotate(220deg)}100%{opacity:0;transform:scale(2.6) rotate(360deg)}}
+@keyframes softFade{0%{opacity:0}35%{opacity:.8}100%{opacity:0}}
+@media(max-width:760px){.scene-cast{left:1%;right:1%;bottom:24%;height:42vh;gap:0}.scene-character{max-width:24%;}.scene-character span{font-size:.5rem}.dialogue-panel{width:94vw;margin-bottom:14px;padding:23px 18px 30px}.quiz-cast-character{width:22vw}.quiz-cast-character img{height:15vh}}
+
+.quiz-screen{background:transparent}
+.quiz-scene-bg{position:absolute;inset:64px 0 0;z-index:0;filter:brightness(.55) saturate(.88)}
+.quiz-screen:after{position:absolute;inset:64px 0 0;z-index:1;background:linear-gradient(0deg,rgba(14,9,22,.9),rgba(14,9,22,.45))}
+.quiz-screen>.topbar{z-index:4}
+.quiz-wrap{z-index:2}

@@ -1,36 +1,162 @@
 const PLAYLIST_URL = "https://music.apple.com/in/playlist/cardcaptor-richa-birthday-playlist/pl.u-zPyLlJ5F8pjMDqq";
-const A = '';
-const backgrounds = {"Richa's home, evening":'Backgrounds/RichaHome.webp','Hogwarts Great Hall':'Backgrounds/HogwartsGreatHall.webp','Hogwarts corridor':'Backgrounds/HogwartsCorridor.webp','Seoul cityscape, evening':'Backgrounds/Seoul.webp','London street, daytime':'Backgrounds/London.webp'};
-const bgmMap={RichaHome:'BGM/RichaHomeBGM.mp3',Hogwarts:'BGM/HogwartsBGM.mp3',Seoul:'BGM/SeoulBGM.m4a',London:'BGM/LondonBGM.mp3'};
-const spriteMap={'Hagrid':'Hagrid.webp','Sakura':'Sakura.webp','Anya':'Anya.webp','Kevin':'Minions.webp','Stuart':'Minions.webp','Bob':'Minions.webp','Minions':'Minions.webp','Gong Yoo':'GongYoo.webp','Mabel':'Mabel.webp','Doctor Strange':'DrStrange.webp'};
+const backgrounds = {
+  "Richa's home, evening":"Backgrounds/RichaHome.webp",
+  "Hogwarts Great Hall":"Backgrounds/HogwartsGreatHall.webp",
+  "Hogwarts corridor":"Backgrounds/HogwartsCorridor.webp",
+  "Seoul cityscape, evening":"Backgrounds/Seoul.webp",
+  "London street, daytime":"Backgrounds/London.webp",
+  "Magical book with recovered Sonetto Cards":"Backgrounds/HogwartsGreatHall.webp"
+};
+const bgmMap={"Richa's home, evening":"BGM/RichaHomeBGM.mp3","Hogwarts Great Hall":"BGM/HogwartsBGM.mp3","Hogwarts corridor":"BGM/HogwartsBGM.mp3","Seoul cityscape, evening":"BGM/SeoulBGM.m4a","London street, daytime":"BGM/LondonBGM.mp3","Magical book with recovered Sonetto Cards":"BGM/HogwartsBGM.mp3"};
+const spriteMap={"Hagrid":"Hagrid.webp","Sakura":"Sakura.webp","Anya":"Anya.webp","Kevin":"Minions.webp","Stuart":"Minions.webp","Bob":"Minions.webp","Minions":"Minions.webp","Gong Yoo":"GongYoo.webp","Mabel":"Mabel.webp","Doctor Strange":"DrStrange.webp"};
 const $=id=>document.getElementById(id);
-let story=[],songs=[],eventIndex=0,challengeIndex=0,currentQuestion=0,uses={anya:3,kevin:3,bob:3},extraAttempt=false,eliminated=[],currentOptions=[],answered=false,currentSong=null,questionQueue=[],correctIds=new Set(),challengeCorrect=[new Set(),new Set(),new Set(),new Set()],soundOn=true,audioStopTimer=null,questionTimer=null,questionTimeLeft=20,activeChallenge=0,perQuestionUsed=new Set(),questionLocked=false;
-const challengeInfo=[{name:'HOGWARTS',title:"Hagrid's cards",count:3,min:0},{name:'SEOUL',title:"Gong Yoo's cards",count:5,min:2},{name:'LONDON',title:"Mabel's cards",count:5,min:2},{name:'FINAL CHALLENGE',title:"Doctor Strange's cards",count:12,min:5}];
-async function init(){[story,songs]=await Promise.all([fetch('story.json').then(r=>r.json()),fetch('songs.json').then(r=>r.json())]);$('play-button').onclick=startGame;$('scene').addEventListener('click',advance);$('advance-button').onclick=e=>{e.stopPropagation();advance()};document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('game-screen').classList.contains('hidden'))advance()});$('sound-toggle').onclick=e=>{e.stopPropagation();toggleSound()};document.querySelectorAll('.skill-button').forEach(b=>b.onclick=()=>useSkill(b.dataset.skill));$('restart-button').onclick=()=>location.reload();$('playlist-link').href=PLAYLIST_URL;}
-function show(id){['title-screen','game-screen','quiz-screen','ending-screen'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-function startGame(){show('game-screen');eventIndex=0;challengeIndex=0;correctIds.clear();challengeCorrect.forEach(s=>s.clear());nextStoryEvent();}
-function setBgm(path){if(!soundOn)return;let a=$('bgm');if(a.getAttribute('src')!==A+path){a.src=A+path;a.volume=.38;}a.play().catch(()=>{});}
-function stopBgm(){ $('bgm').pause(); }
-function toggleSound(){soundOn=!soundOn;$('sound-toggle').textContent=soundOn?'♫':'♪';if(!soundOn){stopBgm();$('song-audio').pause()}else if(!$('quiz-screen').classList.contains('hidden')){$('song-audio').play().catch(()=>{})}else $('bgm').play().catch(()=>{});}
-function updateScene(e){if(e.type!=='background')return;let path=backgrounds[e.value];if(path)$('scene-bg').style.backgroundImage=`url('${A+path}')`;let bg=path?.includes('Seoul')?'Seoul':path?.includes('London')?'London':path?.includes('RichaHome')?'RichaHome':'Hogwarts';setBgm(bgmMap[bg]);}
-function nextStoryEvent(){if(eventIndex>=story.length){showEnding();return;}let e=story[eventIndex++];if(e.type==='quiz'){startChallenge(e.challenge??challengeIndex++);return;}if(e.type==='background'){updateScene(e);nextStoryEvent();return;}if(e.type==='letter'){$('letter-overlay').classList.remove('hidden');$('speaker').textContent='HOGWARTS INVITATION';$('speaker').style.display='block';$('dialogue-text').textContent='A special invitation, addressed to Richa.';return;}$('letter-overlay').classList.add('hidden');$('speaker').textContent=e.type==='dialogue'?e.speaker:'';$('speaker').style.display=e.type==='dialogue'?'block':'none';$('dialogue-text').textContent=e.text||'';renderSceneSprite(e.type==='dialogue'?e.speaker:'');$('chapter-label').textContent=challengeInfo[Math.min(challengeIndex,3)].name;$('card-progress').textContent=`${correctIds.size} / 25 CARDS`;}
-function renderSceneSprite(speaker){let host=$('scene-art');host.innerHTML='';if(!speaker||!spriteMap[speaker])return;let img=document.createElement('img');img.src=`Characters/${spriteMap[speaker]}`;img.alt=speaker;host.appendChild(img);}
-function advance(){if(!$('game-screen').classList.contains('hidden')){if(!$('letter-overlay').classList.contains('hidden'))$('letter-overlay').classList.add('hidden');nextStoryEvent();}}
-function startChallenge(index){activeChallenge=index;let info=challengeInfo[index];let pool=songs.slice([0,3,8,13][index],[3,8,13,25][index]);questionQueue=pool;currentQuestion=0;uses={anya:3,kevin:3,bob:3};stopBgm();$('bgm').currentTime=0;$('quiz-screen').classList.add('challenge-active');renderQuizCast(index);renderSkillUses();show('quiz-screen');$('quiz-chapter').textContent=info.name;$('quiz-title').textContent=info.title;$('quiz-instruction').textContent='Listen carefully. Each clip plays for 20 seconds. Identify the song title or artist.';beginCountdown(showQuestion);}
-function renderQuizCast(i){let names=['Anya','Minions'];if(i===0)names.push('Hagrid');if(i===1)names.push('Gong Yoo');if(i===2)names.push('Mabel');if(i===3)names.push('Hagrid','Doctor Strange');let host=$('quiz-cast');host.innerHTML='';names.forEach(n=>{let wrap=document.createElement('div');wrap.className='quiz-cast-character';let img=document.createElement('img');img.src='Characters/'+spriteMap[n];img.alt=n;let label=document.createElement('span');label.textContent=n;wrap.append(img,label);host.append(wrap)});}
-function beginCountdown(done){let el=document.createElement('div');el.className='countdown';el.innerHTML='<div class="countdown-number">3</div>';$('quiz-screen').append(el);let n=3;let timer=setInterval(()=>{n--;if(n===0){clearInterval(timer);el.remove();done()}else{el.firstElementChild.textContent=n;el.firstElementChild.style.animation='none';void el.firstElementChild.offsetWidth;el.firstElementChild.style.animation=''}},1000);}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function showQuestion(){if(currentQuestion>=questionQueue.length){finishAttempt();return}answered=false;questionLocked=false;extraAttempt=false;wrongAttempts=0;allowedAttempts=1;eliminated=[];perQuestionUsed=new Set();currentSong=questionQueue[currentQuestion];let mode=Math.random()<.5?'song':'artist';let correct=mode==='song'?currentSong.title:currentSong.artist;let distractors=mode==='song'?currentSong.songDistractors:currentSong.artistDistractors;currentOptions=shuffle([correct,...distractors]);$('question-counter').textContent=`${currentQuestion+1} / ${questionQueue.length}`;$('question-type').textContent=mode==='song'?'NAME THE SONG':'NAME THE ARTIST';$('score-mini').textContent=`${correctIds.size} / 25 CORRECT`;$('feedback').textContent='';$('audio-status').textContent='Listen carefully — the clip will move on automatically.';$('clip-timer').textContent='20 seconds remaining';currentSong.mode=mode;currentSong.answer=correct;renderOptions();renderSkillUses();playClip();}
-function renderOptions(){let host=$('options');host.innerHTML='';currentOptions.forEach((opt,i)=>{if(eliminated.includes(opt))return;let b=document.createElement('button');b.className='option-button';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span>${escapeHtml(opt)}`;b.onclick=()=>chooseAnswer(opt,b);host.appendChild(b)});}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function playClip(){let a=$('song-audio');a.pause();clearInterval(questionTimer);clearTimeout(audioStopTimer);let started=false;const beginPlayback=()=>{if(started)return;started=true;try{a.currentTime=toSeconds(currentSong.start)}catch(e){}if(soundOn)a.play().catch(()=>{$('audio-status').textContent='Audio could not start. Check the Songs folder and file name.'});questionTimeLeft=20;let deadline=Date.now()+20000;questionTimer=setInterval(()=>{questionTimeLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('clip-timer').textContent=`${questionTimeLeft} seconds remaining`;if(questionTimeLeft<=0){clearInterval(questionTimer);a.pause();nextQuestion()}},200);audioStopTimer=setTimeout(()=>a.pause(),20000)};a.src='Songs/'+currentSong.file;a.load();a.addEventListener('loadedmetadata',beginPlayback,{once:true});a.addEventListener('error',()=>{if(!started){$('audio-status').textContent='Audio file could not be loaded. The question timer will still run.';beginPlayback()}},{once:true});if(a.readyState>=1)beginPlayback();}
-function toSeconds(t){let [m,s]=t.split(':').map(Number);return m*60+s}
-function chooseAnswer(opt,button){if(questionLocked||answered)return;if(opt===currentSong.answer){answered=true;questionLocked=true;button.classList.add('correct');if(!correctIds.has(currentSong.id)){correctIds.add(currentSong.id);challengeCorrect[activeChallenge].add(currentSong.id)}$('feedback').textContent='Correct! The card responds to the melody. ✧';$('audio-status').textContent='Card recovered! The clip will finish before the next question.';lockOptions()}else{button.classList.add('wrong');button.disabled=true;wrongAttempts++;if(wrongAttempts>=allowedAttempts){questionLocked=true;lockOptions();$('feedback').textContent='That answer was not correct. The next song will begin when the 20-second clip ends.'}else{$('feedback').textContent='Not quite. Bob may be able to help you get one more guess.'}}}
-function lockOptions(){document.querySelectorAll('.option-button').forEach(b=>b.disabled=true)}
-function nextQuestion(){clearInterval(questionTimer);clearTimeout(audioStopTimer);$('song-audio').pause();currentQuestion++;showQuestion()}
-function finishAttempt(){let info=challengeInfo[activeChallenge],score=challengeCorrect[activeChallenge].size;if(score<info.min){$('question-card').classList.add('hidden');$('quiz-title').textContent='The cards need another try';$('quiz-instruction').textContent=`${score} unique cards collected. ${info.min} are required to clear this stage.`;$('quiz-footer').textContent='Your correct answers are saved. Skills do not refresh on retries.';let old=$('retry-panel');if(old)old.remove();let panel=document.createElement('div');panel.id='retry-panel';panel.className='question-card';panel.innerHTML=`<div class="record-center">✧</div><h3>Not quite there yet!</h3><p>You need at least ${info.min} correct answers. Your previous correct answers will still count.</p><button class="primary-button" id="retry-button">TRY AGAIN</button>`;document.querySelector('.quiz-wrap').append(panel);$('retry-button').onclick=()=>{panel.remove();$('question-card').classList.remove('hidden');currentQuestion=0;beginCountdown(showQuestion)};return}$('question-card').classList.remove('hidden');$('quiz-footer').textContent=`Stage cleared — ${score} of ${info.count} cards collected.`;setTimeout(()=>{show('game-screen');$('card-progress').textContent=`${correctIds.size} / 25 CARDS`;nextStoryEvent()},1200)}
-function renderSkillUses(){['anya','kevin','bob'].forEach(k=>{$(k+'-uses').textContent=`${uses[k]} uses`;let b=document.querySelector(`[data-skill="${k}"]`);b.disabled=uses[k]<=0||perQuestionUsed.has(k)})}
-function useSkill(skill){const bobRescue=skill==='bob'&&questionLocked&&!answered&&wrongAttempts===1;if((questionLocked&&!bobRescue)||answered||uses[skill]<=0||perQuestionUsed.has(skill))return;perQuestionUsed.add(skill);uses[skill]--;renderSkillUses();if(skill==='anya'){let wrong=currentOptions.filter(x=>x!==currentSong.answer&&!eliminated.includes(x));if(wrong.length){eliminated.push(wrong[Math.floor(Math.random()*wrong.length)]);renderOptions();$('feedback').textContent='Anya read the card’s mind and removed one incorrect answer!'}else $('feedback').textContent='Anya: “Anya already knows!”'}else if(skill==='kevin'){$('feedback').textContent=`Kevin's hint: ${currentSong.mode==='song'?`The artist is ${currentSong.artist}.`:`The song title starts with “${currentSong.title[0]}”.`}`}else{extraAttempt=true;allowedAttempts=2;questionLocked=false;document.querySelectorAll('.option-button').forEach(b=>{if(!b.classList.contains('wrong'))b.disabled=false});$('feedback').textContent='Bob gives you one extra answer attempt on this question!'}renderSkillUses()}
-function showEnding(){stopBgm();show('ending-screen');let total=correctIds.size,percent=Math.round(total/25*100);$('final-score').innerHTML=`${total} <small>/ 25</small>`;$('completion-fill').style.width=percent+'%';$('completion-percent').textContent=`${percent}% COLLECTION COMPLETION`;$('score-hogwarts').textContent=`${challengeCorrect[0].size} / 3`;$('score-seoul').textContent=`${challengeCorrect[1].size} / 5`;$('score-london').textContent=`${challengeCorrect[2].size} / 5`;$('score-final').textContent=`${challengeCorrect[3].size} / 12`;$('final-rank').textContent=total>=23?'S':total>=19?'A':total>=14?'B':'C';$('playlist-link').href=PLAYLIST_URL}
-function petals(){let holder=$('petals');setInterval(()=>{if(holder.childElementCount>35)return;let p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'❀';p.style.left=Math.random()*100+'vw';p.style.fontSize=(9+Math.random()*12)+'px';p.style.animationDuration=(7+Math.random()*8)+'s';p.style.setProperty('--drift',(Math.random()*180-90)+'px');holder.append(p);setTimeout(()=>p.remove(),16000)},450)}
-init().then(petals);
+let story=[],songs=[],eventIndex=0,currentQuestion=0,uses={anya:3,kevin:3,bob:3},eliminated=[],currentOptions=[],answered=false,currentSong=null,questionQueue=[],correctIds=new Set(),challengeCorrect=[new Set(),new Set(),new Set(),new Set()],soundOn=true,questionTimer=null,activeChallenge=0,perQuestionUsed=new Set(),questionLocked=false,wrongAttempts=0,allowedAttempts=1,currentSceneKey="Hogwarts Great Hall",advanceBusy=false;
+const challengeInfo=[{name:"HOGWARTS",title:"Hagrid's cards",count:3,min:0},{name:"SEOUL",title:"Gong Yoo's cards",count:5,min:2},{name:"LONDON",title:"Mabel's cards",count:5,min:2},{name:"FINAL CHALLENGE",title:"Doctor Strange's cards",count:12,min:5}];
+const stageRanges=[[0,3],[3,8],[8,13],[13,25]];
+function init(){
+ Promise.all([fetch("story.json").then(r=>r.json()),fetch("songs.json").then(r=>r.json())]).then(([a,b])=>{story=a;songs=b;});
+ $("play-button").onclick=startGame;
+ $("scene").addEventListener("click",e=>{if(e.target.closest("button"))return;advance()});
+ $("advance-button").onclick=e=>{e.stopPropagation();advance()};
+ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("game-screen").classList.contains("hidden"))advance()});
+ $("sound-toggle").onclick=e=>{e.stopPropagation();toggleSound()};
+ document.querySelectorAll(".skill-button").forEach(b=>b.onclick=()=>useSkill(b.dataset.skill));
+ $("restart-button").onclick=()=>location.reload();
+ $("playlist-link").href=PLAYLIST_URL;
+}
+function show(id){["title-screen","game-screen","quiz-screen","ending-screen"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function startGame(){if(!story.length||!songs.length)return;show("game-screen");eventIndex=0;correctIds.clear();challengeCorrect.forEach(s=>s.clear());nextStoryEvent();}
+function stopBgm(){const a=$("bgm");a.pause();a.currentTime=0;}
+function setBgm(path){const a=$("bgm");if(!soundOn||!path)return;if(a.getAttribute("src")!==path){a.src=path;a.volume=.34;}a.play().catch(()=>{});}
+function toggleSound(){soundOn=!soundOn;$("sound-toggle").textContent=soundOn?"♫":"♪";if(!soundOn){stopBgm();$("song-audio").pause()}else if(!$("quiz-screen").classList.contains("hidden")){if(currentSong&&!answered)$("song-audio").play().catch(()=>{})}else{setBgm(bgmMap[currentSceneKey]);}}
+function transitionTo(key){
+ const scene=$("scene"),fx=$("transition-fx"),old=currentSceneKey;
+ currentSceneKey=key;
+ const path=backgrounds[key]||backgrounds["Hogwarts Great Hall"];
+ $("scene-bg").style.backgroundImage=`url("${path}")`;
+ $("quiz-scene-bg").style.backgroundImage=`url("${path}")`;
+ setBgm(bgmMap[key]);
+ let type="soft";
+ if(old==="Richa's home, evening"&&key==="Hogwarts Great Hall")type="apparate";
+ else if((old==="Hogwarts corridor"||old==="Hogwarts Great Hall")&&(key==="Seoul cityscape, evening"||key==="London street, daytime"))type="sling";
+ else if((old==="Seoul cityscape, evening"||old==="London street, daytime")&&(key==="Hogwarts Great Hall"||key==="Seoul cityscape, evening"||key==="London street, daytime"))type="sling";
+ fx.className="transition-fx "+type+" active";
+ scene.classList.add("scene-changing");
+ setTimeout(()=>{fx.className="transition-fx";scene.classList.remove("scene-changing")},1250);
+ renderSceneCast("");
+}
+function castForScene(){
+ if(currentSceneKey==="Richa's home, evening")return ["Hagrid"];
+ if(currentSceneKey==="Seoul cityscape, evening")return ["Anya","Minions","Gong Yoo"];
+ if(currentSceneKey==="London street, daytime")return ["Anya","Minions","Mabel"];
+ if(currentSceneKey==="Hogwarts corridor")return ["Anya","Minions","Hagrid"];
+ if(currentSceneKey==="Hogwarts Great Hall"){
+  if(eventIndex<35)return ["Hagrid","Sakura"];
+  if(eventIndex<182)return ["Hagrid","Anya","Minions"];
+  if(eventIndex<229)return ["Hagrid","Anya","Minions","Doctor Strange"];
+  return ["Hagrid","Anya","Minions","Sakura"];
+ }
+ return ["Hagrid"];
+}
+function renderSceneCast(speaker){
+ const host=$("scene-cast");host.innerHTML="";
+ castForScene().forEach(name=>{
+  const wrap=document.createElement("div");wrap.className="scene-character"+(speaker&&speaker!=="Narration"&&((speaker==="Kevin"||speaker==="Stuart"||speaker==="Bob")?name==="Minions":name===speaker)?" speaking":"");
+  const img=document.createElement("img");img.src="Characters/"+spriteMap[name];img.alt=name;img.onerror=()=>wrap.remove();
+  const label=document.createElement("span");label.textContent=name;wrap.append(img,label);host.append(wrap);
+ });
+}
+function nextStoryEvent(){
+ if(eventIndex>=story.length){showEnding();return;}
+ const e=story[eventIndex++];
+ if(e.type==="quiz"){startChallenge(e.challenge??0);return;}
+ if(e.type==="background"){transitionTo(e.value);nextStoryEvent();return;}
+ $("letter-overlay").classList.toggle("hidden",e.type!=="letter");
+ if(e.type==="letter"){$("speaker").textContent="HOGWARTS INVITATION";$("dialogue-text").textContent="";renderSceneCast("");return;}
+ const who=e.type==="dialogue"?e.speaker:"Narration";
+ $("speaker").textContent=who;$("speaker").style.display="block";
+ $("dialogue-text").textContent=e.text||"";
+ renderSceneCast(who);
+ const chapter=currentSceneKey.includes("Seoul")?"SEOUL":currentSceneKey.includes("London")?"LONDON": "HOGWARTS";
+ $("chapter-label").textContent=chapter;$("card-progress").textContent=`${correctIds.size} / 25 CARDS`;
+}
+function advance(){if(advanceBusy||$("game-screen").classList.contains("hidden"))return;advanceBusy=true;if(!$("letter-overlay").classList.contains("hidden"))$("letter-overlay").classList.add("hidden");nextStoryEvent();setTimeout(()=>advanceBusy=false,120);}
+function startChallenge(index){
+ activeChallenge=index;const info=challengeInfo[index],range=stageRanges[index];questionQueue=songs.slice(range[0],range[1]);currentQuestion=0;uses={anya:3,kevin:3,bob:3};stopBgm();
+ $("quiz-screen").classList.add("challenge-active");$("quiz-scene-bg").style.backgroundImage=`url("${backgrounds[currentSceneKey]||backgrounds["Hogwarts Great Hall"]}")`;
+ renderQuizCast(index);renderSkillUses();show("quiz-screen");$("quiz-chapter").textContent=info.name;$("quiz-title").textContent=info.title;$("quiz-instruction").textContent="Listen carefully. Each clip plays for 20 seconds. Identify the song title or artist.";
+ beginCountdown(showQuestion);
+}
+function renderQuizCast(i){
+ let names=["Anya","Minions"];
+ if(i===0)names.push("Hagrid");
+ if(i===1)names.push("Gong Yoo");
+ if(i===2)names.push("Mabel");
+ if(i===3)names.push("Hagrid","Doctor Strange");
+ const host=$("quiz-cast");host.innerHTML="";
+ names.forEach(n=>{const w=document.createElement("div");w.className="quiz-cast-character";const img=document.createElement("img");img.src="Characters/"+spriteMap[n];img.alt=n;const label=document.createElement("span");label.textContent=n;w.append(img,label);host.append(w)});
+}
+function beginCountdown(done){const el=document.createElement("div");el.className="countdown";el.innerHTML='<div class="countdown-number">3</div>';$("quiz-screen").append(el);let n=3;const t=setInterval(()=>{n--;if(n===0){clearInterval(t);el.remove();done()}else el.firstElementChild.textContent=n},1000);}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+function showQuestion(){
+ if(currentQuestion>=questionQueue.length){finishAttempt();return;}
+ answered=false;questionLocked=false;wrongAttempts=0;allowedAttempts=1;eliminated=[];perQuestionUsed=new Set();currentSong=questionQueue[currentQuestion];
+ const mode=Math.random()<.5?"song":"artist",correct=mode==="song"?currentSong.title:currentSong.artist,distractors=mode==="song"?currentSong.songDistractors:currentSong.artistDistractors;
+ currentOptions=shuffle([correct,...distractors]);currentSong.mode=mode;currentSong.answer=correct;
+ $("question-counter").textContent=`${currentQuestion+1} / ${questionQueue.length}`;$("question-type").textContent=mode==="song"?"NAME THE SONG":"NAME THE ARTIST";$("score-mini").textContent=`${correctIds.size} / 25 CORRECT`;$("feedback").textContent="";$("audio-status").textContent="Listen carefully — you have 20 seconds.";$("clip-timer").textContent="20 seconds remaining";
+ renderOptions();renderSkillUses();playClip();
+}
+function renderOptions(){const host=$("options");host.innerHTML="";currentOptions.forEach((opt,i)=>{if(eliminated.includes(opt))return;const b=document.createElement("button");b.className="option-button";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span>${escapeHtml(opt)}`;b.onclick=()=>chooseAnswer(opt,b);host.append(b)});}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function playClip(){
+ const a=$("song-audio");a.pause();a.currentTime=0;clearInterval(questionTimer);
+ let started=false;const start=()=>{if(started)return;started=true;const deadline=Date.now()+20000;const seek=()=>{a.currentTime=toSeconds(currentSong.start);if(soundOn)a.play().catch(()=>{$("audio-status").textContent="Audio could not start. Check the Songs folder and filenames."})};if(a.readyState>=1)seek();else a.addEventListener("loadedmetadata",seek,{once:true});
+ questionTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$("clip-timer").textContent=`${left} seconds remaining`;if(left<=0){clearInterval(questionTimer);advanceQuestion()}},150);
+ };
+ a.src="Songs/"+currentSong.file;a.load();if(a.readyState>=1)start();else{a.addEventListener("loadedmetadata",start,{once:true});a.addEventListener("error",()=>{if(!started){$("audio-status").textContent="Audio file unavailable; moving on after 20 seconds.";start()}},{once:true});}
+}
+function toSeconds(t){const [m,s]=t.split(":").map(Number);return m*60+s;}
+function chooseAnswer(opt,button){
+ if(questionLocked||answered)return;
+ if(opt===currentSong.answer){answered=true;questionLocked=true;button.classList.add("correct");if(!correctIds.has(currentSong.id)){correctIds.add(currentSong.id);challengeCorrect[activeChallenge].add(currentSong.id)}$("feedback").textContent="Correct! The card responds to the melody. ✧";}
+ else{
+  button.classList.add("wrong");button.disabled=true;wrongAttempts++;
+  if(allowedAttempts>1&&wrongAttempts<allowedAttempts){
+   questionLocked=false;
+   $("feedback").textContent="Bob's lucky guess gives you one more attempt!";
+   $("audio-status").textContent="One more guess — choose again.";
+   return;
+  }
+  questionLocked=true;$("feedback").textContent="Not quite — the next card is coming up.";
+ }
+ lockOptions();$("audio-status").textContent="Next card…";setTimeout(advanceQuestion,650);
+}
+function lockOptions(){document.querySelectorAll(".option-button").forEach(b=>b.disabled=true);}
+function advanceQuestion(){clearInterval(questionTimer);$("song-audio").pause();$("song-audio").currentTime=0;currentQuestion++;showQuestion();}
+function renderSkillUses(){["anya","kevin","bob"].forEach(k=>{$(k+"-uses").textContent=`${uses[k]} uses`;const b=document.querySelector(`[data-skill="${k}"]`);b.disabled=uses[k]<=0||perQuestionUsed.has(k)||questionLocked;});}
+function useSkill(skill){
+ if(questionLocked||answered||uses[skill]<=0||perQuestionUsed.has(skill))return;
+ perQuestionUsed.add(skill);uses[skill]--;
+ if(skill==="anya"){const wrong=currentOptions.filter(x=>x!==currentSong.answer&&!eliminated.includes(x));if(wrong.length){eliminated.push(wrong[Math.floor(Math.random()*wrong.length)]);renderOptions();$("feedback").textContent="Anya read the card's mind and removed one incorrect answer!";}else $("feedback").textContent="Anya: “Anya already knows!”";}
+ else if(skill==="kevin"){$("feedback").textContent=`Kevin's hint: ${currentSong.mode==="song"?`The artist is ${currentSong.artist}.`:`The song title starts with “${currentSong.title[0]}”.`}`;}
+ else{allowedAttempts=2;$("feedback").textContent="Bob gives you one extra answer attempt on this question!";}
+ renderSkillUses();
+}
+function finishAttempt(){
+ clearInterval(questionTimer);$("song-audio").pause();const info=challengeInfo[activeChallenge],score=challengeCorrect[activeChallenge].size;
+ if(score<info.min){
+  $("question-card").classList.add("hidden");$("quiz-title").textContent="The cards need another try";$("quiz-instruction").textContent=`${score} unique cards collected. ${info.min} are required to clear this stage.`;$("quiz-footer").textContent="Your correct answers are saved. Skills remain spent on retries.";
+  let panel=$("retry-panel");if(panel)panel.remove();panel=document.createElement("div");panel.id="retry-panel";panel.className="question-card";panel.innerHTML=`<h3>Not quite there yet!</h3><p>You need at least ${info.min} correct answers. Your previous correct answers still count.</p><button class="primary-button" id="retry-button">TRY AGAIN</button>`;document.querySelector(".quiz-wrap").append(panel);
+  $("retry-button").onclick=()=>{panel.remove();$("question-card").classList.remove("hidden");currentQuestion=0;beginCountdown(showQuestion)};return;
+ }
+ $("question-card").classList.remove("hidden");$("quiz-footer").textContent=`Stage cleared — ${score} of ${info.count} cards collected.`;
+ setTimeout(()=>{show("game-screen");$("card-progress").textContent=`${correctIds.size} / 25 CARDS`;nextStoryEvent()},900);
+}
+function showEnding(){
+ stopBgm();show("ending-screen");const total=correctIds.size,percent=Math.round(total/25*100);
+ $("final-score").innerHTML=`${total} <small>/ 25</small>`;$("completion-fill").style.width=percent+"%";$("completion-percent").textContent=`${percent}% COLLECTION COMPLETION`;
+ $("score-hogwarts").textContent=`${challengeCorrect[0].size} / 3`;$("score-seoul").textContent=`${challengeCorrect[1].size} / 5`;$("score-london").textContent=`${challengeCorrect[2].size} / 5`;$("score-final").textContent=`${challengeCorrect[3].size} / 12`;
+ $("final-rank").textContent=total>=23?"S":total>=19?"A":total>=14?"B":"C";$("playlist-link").href=PLAYLIST_URL;
+}
+function petals(){const holder=$("petals");setInterval(()=>{if(holder.childElementCount>35)return;const p=document.createElement("span");p.className="petal";p.textContent=Math.random()>.5?"✿":"❀";p.style.left=Math.random()*100+"vw";p.style.fontSize=(9+Math.random()*12)+"px";p.style.animationDuration=(7+Math.random()*8)+"s";p.style.setProperty("--drift",(Math.random()*180-90)+"px");holder.append(p);setTimeout(()=>p.remove(),16000)},450);}
+init();petals();
