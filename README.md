@@ -1,35 +1,33 @@
-# Cardcaptor Richa — game build
+# Cardcaptor Richa — revised game build
 
-This is a static HTML/CSS/JavaScript visual novel and music quiz. It is designed for GitHub Pages.
+This is an updated browser build for the existing GitHub repository. It uses the repository's existing `BGM/`, `Backgrounds/`, `Characters/`, and `Songs/` folders.
 
-## Add your existing assets
-The game expects the four folders at the repository root, with these exact names and filenames:
+## Install into the existing repository
 
-- `BGM/`: `HogwartsBGM.mp3`, `LondonBGM.mp3`, `RichaHomeBGM.mp3`, `SeoulBGM.m4a`
-- `Backgrounds/`: `HogwartsCorridor.webp`, `HogwartsGreatHall.webp`, `London.webp`, `RichaHome.webp`, `Seoul.webp`
-- `Characters/`: `Anya.webp`, `DrStrange.webp`, `GongYoo.webp`, `Hagrid.webp`, `Mabel.webp`, `Minions.webp`, `Sakura.webp`, `SonettoCardBook.webp`
-- `Songs/`: `Song1.m4a` through `Song25.m4a`
+1. Download and extract this package.
+2. Copy **only** `index.html`, `style.css`, `game.js`, `story.json`, and `songs.json` into the root of the existing `Cardcaptor-Richa` repository, replacing the older versions.
+3. Keep your existing asset folders and their filenames unchanged. This package intentionally does not replace your uploaded audio, background, or character files.
+4. Commit and push the changes. GitHub Pages should redeploy automatically if it is already enabled.
 
-Your screenshots show those folders already exist in your repository. Keep them at the root; do not put them inside another `assets` folder. Copy `index.html`, `style.css`, `game.js`, `story.json`, and `songs.json` into the root beside those folders.
+## Updated behavior
 
-## Apple Music playlist
-Open `game.js` and paste the playlist URL into the `PLAYLIST_URL` constant at the top. Until then, the ending button displays a reminder rather than opening a broken link.
+- Apple Music playlist link is configured.
+- Corrected song-title / artist fields to match the supplied song list.
+- Story data retains speaker names and displays the matching character sprite during dialogue.
+- The Hogwarts invitation is rendered as a parchment letter in HTML/CSS.
+- Clicking anywhere in the story scene advances dialogue; Enter also works.
+- BGM pauses as soon as a quiz begins.
+- Quiz clips play from the supplied start point for 20 seconds, then advance automatically. There is no replay button.
+- Each helper skill can be used once per question. Each still has three uses per stage; uses do not refresh on retries.
+- Quiz cast sprites: Anya and the Minions at every challenge, plus Hagrid / Gong Yoo / Mabel / Doctor Strange in their relevant stages.
+- Stage minimums are 0/3, 2/5, 2/5, and 5/12 (9 cards overall to clear all stages).
+- Sakura petals continue to fall as a lightweight CSS/JavaScript effect.
 
-## Run locally
-For best compatibility, run a small local web server from the repository folder (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Directly opening `index.html` may block loading the JSON files in some browsers.
+## Asset paths expected
 
-## GitHub Pages
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. Once deployment finishes, open the published Pages URL.
+- `BGM/RichaHomeBGM.mp3`, `BGM/HogwartsBGM.mp3`, `BGM/SeoulBGM.m4a`, `BGM/LondonBGM.mp3`
+- `Backgrounds/RichaHome.webp`, `Backgrounds/HogwartsGreatHall.webp`, `Backgrounds/HogwartsCorridor.webp`, `Backgrounds/Seoul.webp`, `Backgrounds/London.webp`
+- `Characters/Anya.webp`, `Characters/Minions.webp`, `Characters/Hagrid.webp`, `Characters/GongYoo.webp`, `Characters/Mabel.webp`, `Characters/DrStrange.webp`, `Characters/Sakura.webp`
+- `Songs/Song1.m4a` through `Songs/Song25.m4a`
 
-## Controls and game rules
-- Click the dialogue box / continue arrow, or press Enter, to advance.
-- Every quiz begins with a 3-second countdown.
-- Each song is played from the start/end timestamps supplied in the song list.
-- Question mode (song title or artist) and answer order are randomized.
-- Anya removes one wrong option; Kevin gives a hint; Bob grants one extra attempt. Each skill has 3 uses per challenge. Uses do not refresh on retries.
-- Correctly identified songs remain credited across retries and count once toward the final score.
-- Pass thresholds: Hogwarts has no minimum; Seoul 2/5; London 2/5; final challenge 5/12.
-- Rank: S 23–25, A 19–22, B 14–18, C 0–13.
-
-## Important implementation note
-The supplied story does not include a direct Apple Music playlist URL. Add it before sharing the finished game. The game currently uses one static image per character and the existing audio files; no additional artwork or animation files are required. Falling sakura petals, title screen, countdown, score breakdown, and ending screen are generated with code.
+The Apple Music URL is already set in `game.js`.
