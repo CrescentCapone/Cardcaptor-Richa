@@ -10,7 +10,7 @@ const backgrounds = {
 const bgmMap={"Richa's home, evening":"BGM/RichaHomeBGM.mp3","Hogwarts Great Hall":"BGM/HogwartsBGM.mp3","Hogwarts corridor":"BGM/HogwartsBGM.mp3","Seoul cityscape, evening":"BGM/SeoulBGM.m4a","London street, daytime":"BGM/LondonBGM.mp3","Magical book with recovered Sonetto Cards":"BGM/HogwartsBGM.mp3"};
 const spriteMap={"Hagrid":"Hagrid.webp","Sakura":"Sakura.webp","Anya":"Anya.webp","Kevin":"Minions.webp","Stuart":"Minions.webp","Bob":"Minions.webp","Minions":"Minions.webp","Gong Yoo":"GongYoo.webp","Mabel":"Mabel.webp","Doctor Strange":"DrStrange.webp"};
 const $=id=>document.getElementById(id);
-let story=[],songs=[],eventIndex=0,currentQuestion=0,uses={anya:3,kevin:3,bob:3},eliminated=[],currentOptions=[],answered=false,currentSong=null,questionQueue=[],correctIds=new Set(),challengeCorrect=[new Set(),new Set(),new Set(),new Set()],soundOn=true,questionTimer=null,activeChallenge=0,perQuestionUsed=new Set(),questionLocked=false,wrongAttempts=0,allowedAttempts=1,currentSceneKey="Hogwarts Great Hall",advanceBusy=false;
+let story=[],songs=[],eventIndex=0,currentQuestion=0,uses={anya:3,kevin:3,bob:3},eliminated=[],currentOptions=[],answered=false,currentSong=null,questionQueue=[],correctIds=new Set(),challengeCorrect=[new Set(),new Set(),new Set(),new Set()],soundOn=true,questionTimer=null,activeChallenge=0,perQuestionUsed=new Set(),questionLocked=false,wrongAttempts=0,allowedAttempts=1,currentSceneKey="Hogwarts Great Hall",advanceBusy=false,attemptFinished=false,bookShown=false;
 const challengeInfo=[{name:"HOGWARTS",title:"Hagrid's cards",count:3,min:0},{name:"SEOUL",title:"Gong Yoo's cards",count:5,min:2},{name:"LONDON",title:"Mabel's cards",count:5,min:2},{name:"FINAL CHALLENGE",title:"Doctor Strange's cards",count:12,min:5}];
 const stageRanges=[[0,3],[3,8],[8,13],[13,25]];
 function init(){
@@ -65,6 +65,12 @@ function renderSceneCast(speaker){
   const img=document.createElement("img");img.src="Characters/"+spriteMap[name];img.alt=name;img.onerror=()=>wrap.remove();
   const label=document.createElement("span");label.textContent=name;wrap.append(img,label);host.append(wrap);
  });
+ if(bookShown){
+  const book=document.createElement("div");book.className="scene-book";
+  const img=document.createElement("img");img.src="Characters/SonettoCardBook.webp";img.alt="Sonetto Card book";
+  const label=document.createElement("span");label.textContent="SONETTO CARD BOOK";
+  book.append(img,label);host.append(book);
+ }
 }
 function nextStoryEvent(){
  if(eventIndex>=story.length){showEnding();return;}
@@ -74,6 +80,7 @@ function nextStoryEvent(){
  $("letter-overlay").classList.toggle("hidden",e.type!=="letter");
  if(e.type==="letter"){$("speaker").textContent="HOGWARTS INVITATION";$("dialogue-text").textContent="";renderSceneCast("");return;}
  const who=e.type==="dialogue"?e.speaker:"Narration";
+ if(!bookShown && /Sonetto Card book/i.test(e.text||""))bookShown=true;
  $("speaker").textContent=who;$("speaker").style.display="block";
  $("dialogue-text").textContent=e.text||"";
  renderSceneCast(who);
@@ -82,7 +89,7 @@ function nextStoryEvent(){
 }
 function advance(){if(advanceBusy||$("game-screen").classList.contains("hidden"))return;advanceBusy=true;if(!$("letter-overlay").classList.contains("hidden"))$("letter-overlay").classList.add("hidden");nextStoryEvent();setTimeout(()=>advanceBusy=false,120);}
 function startChallenge(index){
- activeChallenge=index;const info=challengeInfo[index],range=stageRanges[index];questionQueue=songs.slice(range[0],range[1]);currentQuestion=0;uses={anya:3,kevin:3,bob:3};stopBgm();
+ attemptFinished=false;activeChallenge=index;const info=challengeInfo[index],range=stageRanges[index];questionQueue=songs.slice(range[0],range[1]);currentQuestion=0;uses={anya:3,kevin:3,bob:3};stopBgm();
  $("quiz-screen").classList.add("challenge-active");$("quiz-scene-bg").style.backgroundImage=`url("${backgrounds[currentSceneKey]||backgrounds["Hogwarts Great Hall"]}")`;
  renderQuizCast(index);renderSkillUses();show("quiz-screen");$("quiz-chapter").textContent=info.name;$("quiz-title").textContent=info.title;$("quiz-instruction").textContent="Listen carefully. Each clip plays for 20 seconds. Identify the song title or artist.";
  beginCountdown(showQuestion);
@@ -132,7 +139,14 @@ function chooseAnswer(opt,button){
  lockOptions();$("audio-status").textContent="Next card…";setTimeout(advanceQuestion,650);
 }
 function lockOptions(){document.querySelectorAll(".option-button").forEach(b=>b.disabled=true);}
-function advanceQuestion(){clearInterval(questionTimer);$("song-audio").pause();$("song-audio").currentTime=0;currentQuestion++;showQuestion();}
+function advanceQuestion(){
+ clearInterval(questionTimer);
+ const audio=$("song-audio");audio.pause();try{audio.currentTime=0}catch(e){}
+ if(attemptFinished)return;
+ currentQuestion++;
+ if(currentQuestion>=questionQueue.length){finishAttempt();return;}
+ showQuestion();
+}
 function renderSkillUses(){["anya","kevin","bob"].forEach(k=>{$(k+"-uses").textContent=`${uses[k]} uses`;const b=document.querySelector(`[data-skill="${k}"]`);b.disabled=uses[k]<=0||perQuestionUsed.has(k)||questionLocked;});}
 function useSkill(skill){
  if(questionLocked||answered||uses[skill]<=0||perQuestionUsed.has(skill))return;
@@ -143,14 +157,33 @@ function useSkill(skill){
  renderSkillUses();
 }
 function finishAttempt(){
- clearInterval(questionTimer);$("song-audio").pause();const info=challengeInfo[activeChallenge],score=challengeCorrect[activeChallenge].size;
+ if(attemptFinished)return;
+ attemptFinished=true;
+ clearInterval(questionTimer);
+ const audio=$("song-audio");audio.pause();try{audio.currentTime=0}catch(e){}
+ const info=challengeInfo[activeChallenge],score=challengeCorrect[activeChallenge].size;
  if(score<info.min){
-  $("question-card").classList.add("hidden");$("quiz-title").textContent="The cards need another try";$("quiz-instruction").textContent=`${score} unique cards collected. ${info.min} are required to clear this stage.`;$("quiz-footer").textContent="Your correct answers are saved. Skills remain spent on retries.";
-  let panel=$("retry-panel");if(panel)panel.remove();panel=document.createElement("div");panel.id="retry-panel";panel.className="question-card";panel.innerHTML=`<h3>Not quite there yet!</h3><p>You need at least ${info.min} correct answers. Your previous correct answers still count.</p><button class="primary-button" id="retry-button">TRY AGAIN</button>`;document.querySelector(".quiz-wrap").append(panel);
-  $("retry-button").onclick=()=>{panel.remove();$("question-card").classList.remove("hidden");currentQuestion=0;beginCountdown(showQuestion)};return;
+  $("question-card").classList.add("hidden");
+  $("quiz-title").textContent="The cards need another try";
+  $("quiz-instruction").textContent=`${score} unique cards collected. ${info.min} are required to clear this stage.`;
+  $("quiz-footer").textContent="Your correct answers are saved. Skills remain spent on retries.";
+  let panel=$("retry-panel");if(panel)panel.remove();
+  panel=document.createElement("div");panel.id="retry-panel";panel.className="question-card";
+  panel.innerHTML=`<h3>Not quite there yet!</h3><p>You need at least ${info.min} correct answers. Your previous correct answers still count.</p><button class="primary-button" id="retry-button">TRY AGAIN</button>`;
+  document.querySelector(".quiz-wrap").append(panel);
+  $("retry-button").onclick=()=>{attemptFinished=false;panel.remove();$("question-card").classList.remove("hidden");currentQuestion=0;beginCountdown(showQuestion)};
+  return;
  }
- $("question-card").classList.remove("hidden");$("quiz-footer").textContent=`Stage cleared — ${score} of ${info.count} cards collected.`;
- setTimeout(()=>{show("game-screen");$("card-progress").textContent=`${correctIds.size} / 25 CARDS`;nextStoryEvent()},900);
+ $("question-card").classList.remove("hidden");
+ $("quiz-footer").textContent=`Stage cleared — ${score} of ${info.count} cards collected.`;
+ // Return to the story deterministically. The quiz event was consumed before the challenge began.
+ setTimeout(()=>{
+  if(!$("quiz-screen").classList.contains("hidden")){
+   show("game-screen");
+   $("card-progress").textContent=`${correctIds.size} / 25 CARDS`;
+   nextStoryEvent();
+  }
+ },1100);
 }
 function showEnding(){
  stopBgm();show("ending-screen");const total=correctIds.size,percent=Math.round(total/25*100);
