@@ -165,7 +165,7 @@ function finishAttempt(){
   $("quiz-instruction").textContent=`${score} unique cards collected. ${info.min} are required to clear this stage.`;
   $("quiz-footer").textContent="Your correct answers are saved. Skills remain spent on retries.";
   panel.innerHTML=`<h3>Not quite there yet!</h3><p>You need at least ${info.min} correct answers. Your previous correct answers still count.</p><button class="primary-button" id="retry-button">TRY AGAIN</button>`;
-  $("quiz-screen").append(panel);
+  document.querySelector(".quiz-wrap").append(panel);
   $("retry-button").onclick=()=>{attemptFinished=false;panel.remove();$("question-card").classList.remove("hidden");currentQuestion=0;beginCountdown(showQuestion)};
   return;
  }
@@ -174,7 +174,7 @@ function finishAttempt(){
  $("quiz-instruction").textContent=`You recovered ${score} of ${info.count} cards. The adventure continues…`;
  $("quiz-footer").textContent=`Stage cleared — ${score} of ${info.count} cards collected.`;
  panel.innerHTML=`<h3>Stage cleared!</h3><p>${score} / ${info.count} cards recovered. Ready to continue the story?</p><button class="primary-button" id="continue-story-button">CONTINUE STORY&nbsp; ➜</button>`;
- $("quiz-screen").append(panel);
+ document.querySelector(".quiz-wrap").append(panel);
  $("continue-story-button").onclick=()=>{
   panel.remove();$("question-card").classList.remove("hidden");
   $("quiz-screen").classList.remove("challenge-active");
